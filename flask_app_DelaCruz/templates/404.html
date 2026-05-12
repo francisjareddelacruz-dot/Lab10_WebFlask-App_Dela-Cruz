@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="text-align: center; padding: 50px;">
+    <h2 style="font-size: 48px; color: #EC7A1C;">404</h2>
+    <h3>Oops! Page Not Found</h3>
+    <p>The page you are looking for doesn't exist or has been moved.</p>
+    <a href="{{ url_for('home') }}" style="color: #9B806E; font-weight: bold;">Return to Home Page</a>
+</div>
+{% endblock %}

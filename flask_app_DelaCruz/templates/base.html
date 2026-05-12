@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity 10 - Francis Jared Dela Cruz</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <img src="{{ url_for('static', filename='images/TUP.png') }}" alt="TUP Logo" width="100">
+        <h1>Activity 10 Flask Web App</h1>
+    </header>
+
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('about') }}">About</a>
+        
+        {% if current_user.is_authenticated %}
+            <a href="{{ url_for('students') }}">Students</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+            <!-- Task 19: Identify the active user -->
+            <span style="color: #FFFFFF; margin-left: 20px; font-style: italic; border-left: 1px solid #EC7A1C; padding-left: 15px;">
+                Active: {{ current_user.email }}
+            </span>
+        {% else %}
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Register</a>
+        {% endif %}
+    </nav>
+
+    <main>
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for msg in messages %}
+              <div style="background-color: #ffd6d6; color: #d8000c; padding: 15px; border: 1px solid #d8000c; margin-bottom: 25px; text-align: center; font-weight: bold; border-radius: 8px;">
+                  {{ msg }}
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer style="text-align:center; padding: 30px; margin-top: 50px; background-color: #44443B; color: #EC7A1C; border-top: 5px solid #9B806E;">
+        <p>© 2026 Flask Activity 10 | Francis Jared Dela Cruz | BSECE 1A</p>
+        <p style="font-size: 0.8em; color: #9B806E;">Technological University of the Philippines</p>
+    </footer>
+</body>
+</html>

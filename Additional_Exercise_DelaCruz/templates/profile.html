@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container" style="margin-top: 50px; text-align: center;">
+    <h2>Profile Management</h2>
+    <hr>
+
+    <div style="background-color: #f9f9f9; padding: 30px; border-radius: 15px; display: inline-block; border: 1px solid #ddd;">
+        <!-- Display Current Profile Picture -->
+        <div style="margin-bottom: 20px;">
+            {% if current_user.profile_pic %}
+                <img src="{{ url_for('static', filename='uploads/' + current_user.profile_pic) }}" 
+                     alt="Profile Picture" 
+                     style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 3px solid #7d6b5d;">
+            {% else %}
+                <img src="{{ url_for('static', filename='images/default.png') }}" 
+                     style="width: 150px; height: 150px; border-radius: 50%;">
+            {% endif %}
+        </div>
+
+        <h3>Welcome, {{ current_user.display_name or 'User' }}!</h3>
+        <p>Email: {{ current_user.email }}</p>
+        <p>Role: <strong>{{ current_user.role }}</strong></p>
+
+        <hr>
+
+        <!-- Update Form -->
+        <form method="POST" enctype="multipart/form-data">
+            <div style="margin-bottom: 15px; text-align: left;">
+                <label>Update Display Name:</label><br>
+                <input type="text" name="display_name" class="form-control" placeholder="Enter your name" value="{{ current_user.display_name or '' }}">
+            </div>
+
+            <div style="margin-bottom: 15px; text-align: left;">
+                <label>Change Profile Picture:</label><br>
+                <input type="file" name="file" class="form-control">
+            </div>
+
+            <button type="submit" class="btn-primary" style="width: 100%; padding: 10px; cursor: pointer;">Save Profile Changes</button>
+        </form>
+    </div>
+
+    <div style="margin-top: 20px;">
+        <a href="{{ url_for('home') }}">Back to Home</a>
+    </div>
+</div>
+{% endblock %}

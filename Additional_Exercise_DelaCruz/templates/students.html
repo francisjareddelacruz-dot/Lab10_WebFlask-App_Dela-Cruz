@@ -1,0 +1,8 @@
+{% for student in students %}
+    <p>
+        {{ student.full_name }} 
+        {% if current_user.role == 'admin' %}
+            <a href="{{ url_for('delete_student', id=student.id) }}" style="color:red;">[Delete]</a>
+        {% endif %}
+    </p>
+{% endfor %}
